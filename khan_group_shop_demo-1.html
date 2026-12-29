@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251d">
+<title>Khan Group | Online Shop</title>
+<style>
+:root{--green:#123d2c;--green2:#1d6848;--gold:#e9b95b;--ink:#17231d;--muted:#68756e;--bg:#f5f7f4;--white:#fff;--line:#e5ebe6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--green);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 14px #10251d22}
+.top{max-width:1120px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:22px;font-weight:800;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:500;color:#c8ddcf;letter-spacing:1.8px}
+.actions{display:flex;gap:7px;align-items:center}.iconbtn{border:1px solid #ffffff42;background:#ffffff12;color:white;border-radius:12px;min-width:43px;height:43px;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;cursor:pointer}.iconbtn span{font-size:19px}
+.admin-link{font-size:12px;color:#fff;background:#ffffff15;border:1px solid #ffffff55;border-radius:9px;padding:7px 9px;cursor:pointer}
+.hero{background:linear-gradient(115deg,#143c2c,#26734d);color:#fff;padding:38px 20px}.hero-inner{max-width:1080px;margin:auto}.hero h1{font-size:clamp(26px,5vw,42px);margin:0 0 9px}.hero p{color:#dcebe1;margin:0 0 20px}.search{width:min(100%,480px);display:flex;background:white;border-radius:12px;padding:5px}.search input{border:0;outline:0;flex:1;min-width:0;padding:10px;font:inherit}.search button{border:0;background:var(--gold);border-radius:9px;padding:0 15px;font-weight:700}
+.wrap{max-width:1080px;margin:25px auto;padding:0 18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.sectionhead h2{margin:0;font-size:21px}.muted{color:var(--muted);font-size:13px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #10251d08}.photo{height:150px;background:#e8eee9;display:grid;place-items:center;color:#728279;font-size:42px}.product-info{padding:13px}.product h3{font-size:15px;margin:0 0 7px}.price{font-weight:800;color:var(--green2);margin-bottom:10px}.buy{width:100%;border:0;background:var(--green2);color:#fff;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;background:white;border:1px dashed #cbd8ce;border-radius:15px;padding:30px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+.overlay{display:none;position:fixed;inset:0;background:#08140dcc;z-index:10;align-items:center;justify-content:center;padding:15px}.overlay.show{display:flex}.panel{background:white;border-radius:18px;width:min(100%,560px);max-height:90vh;overflow:auto;padding:20px;box-shadow:0 20px 60px #0004}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h2{margin:0;font-size:20px}.close{border:0;background:#edf2ee;border-radius:9px;padding:8px 12px;cursor:pointer}
+.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:13px;font-weight:700}.field input,.field textarea{width:100%;padding:11px;border:1px solid #d6e0d8;border-radius:10px;font:inherit}.primary{border:0;background:var(--green2);color:white;padding:11px 15px;border-radius:10px;font-weight:700;cursor:pointer}.secondary{border:1px solid #d5ded7;background:white;padding:10px 13px;border-radius:10px;cursor:pointer}.rowbtn{display:flex;gap:8px;flex-wrap:wrap}.notice{background:#fff7e5;border:1px solid #f0d99e;color:#6b5017;padding:11px;border-radius:10px;font-size:12px;line-height:1.6;margin:12px 0}.order{border:1px solid var(--line);padding:12px;border-radius:11px;margin:9px 0}.order strong{display:block}.admin-product{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.danger{border:0;background:#fff0ef;color:#b42318;padding:8px 10px;border-radius:8px;cursor:pointer}
+@media(max-width:760px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:125px}.brand{font-size:19px}.iconbtn{min-width:39px;height:40px;padding:0 7px}.iconbtn .txt{display:none}.hero{padding:30px 18px}}
+@media(max-width:360px){.actions{gap:4px}.admin-link{padding:6px}.brand{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+ <div class="brand">Khan Group<small>ONLINE SHOP</small></div>
+ <div class="actions">
+  <button class="iconbtn" onclick="toggleMenu()" title="Menu"><span>☰</span><i class="txt">মেনু</i></button>
+  <button class="iconbtn" onclick="openOrders()" title="Order list"><span>▤</span><i class="txt">অর্ডার</i></button>
+  <a class="iconbtn" id="waTop" href="https://wa.me/" target="_blank" rel="noopener" title="WhatsApp"><span>☏</span><i class="txt">WhatsApp</i></a>
+  <a class="iconbtn" id="msTop" href="https://m.me/" target="_blank" rel="noopener" title="Messenger"><span>✉</span><i class="txt">মেসেঞ্জার</i></a>
+ </div>
+ <button class="admin-link" onclick="openAdmin()">Admin</button>
+</div></header>
+<section class="hero"><div class="hero-inner"><h1>স্বাগতম Khan Group-এ</h1><p>আপনার পছন্দের পণ্য সহজেই খুঁজে নিন।</p><div class="search"><input id="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." oninput="renderProducts()"><button onclick="renderProducts()">খুঁজুন</button></div></div></section>
+<main class="wrap"><div class="sectionhead"><h2>আমাদের পণ্য</h2><span class="muted" id="count"></span></div><div class="products" id="products"></div></main>
+<footer>© <span id="year"></span> Khan Group. সর্বস্বত্ব সংরক্ষিত।</footer>
+
+<div class="overlay" id="menuModal"><div class="panel"><div class="panelhead"><h2>মেনু</h2><button class="close" onclick="closeModal('menuModal')">বন্ধ</button></div><p><a href="#products" onclick="closeModal('menuModal')">সব পণ্য দেখুন</a></p><p><a href="#" onclick="openOrders();return false">আমার অর্ডার</a></p><p><a id="waMenu" href="https://wa.me/" target="_blank">WhatsApp-এ যোগাযোগ</a></p><p><a id="msMenu" href="https://m.me/" target="_blank">Messenger-এ যোগাযোগ</a></p></div></div>
+<div class="overlay" id="orderModal"><div class="panel"><div class="panelhead"><h2>অর্ডার লিস্ট</h2><button class="close" onclick="closeModal('orderModal')">বন্ধ</button></div><div id="orders"></div></div></div>
+<div class="overlay" id="adminModal"><div class="panel"><div class="panelhead"><h2>Admin Panel (ডেমো)</h2><button class="close" onclick="closeModal('adminModal')">বন্ধ</button></div>
+<div class="notice"><b>গুরুত্বপূর্ণ:</b> এটি প্রাথমিক সামনের অংশের ডেমো। এখানে পণ্য যোগ/মুছলে শুধু এই ব্রাউজারের লোকাল স্টোরেজে থাকবে। বাস্তব ওয়েবসাইটে অন্য কেউ যেন অ্যাডমিন কাজ করতে না পারে, তার জন্য সার্ভার-সাইড লগইন, ডাটাবেস ও অনুমতি যাচাই যুক্ত করতে হবে। এই ডেমোকে নিরাপদ অ্যাডমিন লগইন হিসেবে ব্যবহার করবেন না।</div>
+<div class="field"><label>WhatsApp নম্বর (দেশের কোডসহ, শুধু সংখ্যা)</label><input id="waNumber" placeholder="যেমন 8801XXXXXXXXX"></div>
+<div class="field"><label>Messenger Page username / link</label><input id="msLink" placeholder="যেমন https://m.me/yourpage"></div>
+<button class="primary" onclick="saveLinks()">যোগাযোগের লিংক সংরক্ষণ</button>
+<hr style="border:0;border-top:1px solid #e5ebe6;margin:18px 0">
+<h3>নতুন পণ্য যোগ করুন</h3><div class="field"><label>পণ্যের নাম</label><input id="pName" placeholder="পণ্যের নাম"></div><div class="field"><label>দাম (টাকা)</label><input id="pPrice" type="number" min="0" placeholder="যেমন ৫০০"></div><div class="field"><label>ছবির URL (ঐচ্ছিক)</label><input id="pImage" placeholder="ছবির সরাসরি লিংক"></div><button class="primary" onclick="addProduct()">পণ্য যোগ করুন</button>
+<h3 style="margin-top:22px">পণ্য মুছুন</h3><div id="adminProducts"></div>
+</div></div>
+<script>
+const defaultProducts=[
+ {id:1,name:"নমুনা পণ্য ১",price:450,image:""},
+ {id:2,name:"নমুনা পণ্য ২",price:650,image:""},
+ {id:3,name:"নমুনা পণ্য ৩",price:850,image:""},
+ {id:4,name:"নমুনা পণ্য ৪",price:1200,image:""}
+];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let products=get("kg_products",defaultProducts),orders=get("kg_orders",[]);
+const save=()=>{localStorage.setItem("kg_products",JSON.stringify(products));localStorage.setItem("kg_orders",JSON.stringify(orders))};
+function renderProducts(){const q=(document.getElementById("search").value||"").toLowerCase();const list=products.filter(p=>p.name.toLowerCase().includes(q));document.getElementById("count").textContent=list.length+"টি পণ্য";document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.image?`<img src="${esc(p.image)}" alt="" style="width:100%;height:100%;object-fit:cover">`:"🛍️"}</div><div class="product-info"><h3>${esc(p.name)}</h3><div class="price">৳ ${Number(p.price).toLocaleString("en-US")}</div><button class="buy" onclick="placeOrder(${p.id})">অর্ডার করুন</button></div></article>`).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function placeOrder(id){const p=products.find(x=>x.id===id);if(!p)return;const name=prompt("আপনার নাম লিখুন:");if(!name)return;const phone=prompt("মোবাইল নম্বর লিখুন:");if(!phone)return;orders.unshift({id:Date.now(),product:p.name,price:p.price,name,phone,date:new Date().toLocaleString("bn-BD")});save();alert("ডেমো অর্ডারটি এই ব্রাউজারে সংরক্ষিত হয়েছে। এটি এখনো দোকানদারের কাছে পাঠানো হয়নি।");}
+function openOrders(){document.getElementById("orders").innerHTML=orders.length?orders.map(o=>`<div class="order"><strong>${esc(o.product)} — ৳${o.price}</strong>${esc(o.name)} | ${esc(o.phone)}<div class="muted">${esc(o.date)}</div></div>`).join(""):'<div class="empty">এখনো কোনো ডেমো অর্ডার নেই।</div>';document.getElementById("orderModal").classList.add("show")}
+function toggleMenu(){document.getElementById("menuModal").classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function openAdmin(){document.getElementById("waNumber").value=get("kg_wa","");document.getElementById("msLink").value=get("kg_ms","");renderAdmin();document.getElementById("adminModal").classList.add("show")}
+function renderAdmin(){document.getElementById("adminProducts").innerHTML=products.length?products.map(p=>`<div class="admin-product"><span>${esc(p.name)} — ৳${p.price}</span><button class="danger" onclick="deleteProduct(${p.id})">মুছুন</button></div>`).join(""):'<p class="muted">কোনো পণ্য নেই।</p>'}
+function addProduct(){const name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value),image=document.getElementById("pImage").value.trim();if(!name||!Number.isFinite(price)||price<0){alert("পণ্যের নাম ও সঠিক দাম দিন।");return}products.unshift({id:Date.now(),name,price,image});save();document.getElementById("pName").value="";document.getElementById("pPrice").value="";document.getElementById("pImage").value="";renderAdmin();renderProducts()}
+function deleteProduct(id){if(!confirm("পণ্যটি মুছবেন?"))return;products=products.filter(p=>p.id!==id);save();renderAdmin();renderProducts()}
+function saveLinks(){let wa=document.getElementById("waNumber").value.replace(/\D/g,""),ms=document.getElementById("msLink").value.trim();if(wa&&!/^https?:\/\//.test(ms)&&ms)ms="https://m.me/"+ms.replace(/^@/,"");localStorage.setItem("kg_wa",wa);localStorage.setItem("kg_ms",ms);applyLinks();alert("এই ব্রাউজারে লিংক সংরক্ষিত হয়েছে।")}
+function applyLinks(){let wa=get("kg_wa","8801870528547"),ms=get("kg_ms","https://m.me/rehamkhan90.t");let w=wa?"https://wa.me/"+wa:"https://wa.me/";["waTop","waMenu"].forEach(id=>document.getElementById(id).href=w);let m=ms||"https://m.me/";["msTop","msMenu"].forEach(id=>document.getElementById(id).href=m)}
+document.getElementById("year").textContent=new Date().getFullYear();applyLinks();renderProducts();
+</script>
+</body></html>
